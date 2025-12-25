@@ -1,0 +1,122 @@
+/* Category Selector Section */
+.category-selector {
+    margin-bottom: var(--spacing-2xl);
+}
+
+/* Title */
+.category-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    color: #f8fafc;
+    text-shadow: 0 0 12px rgba(0, 247, 255, 0.6), 0 0 24px rgba(255, 0, 128, 0.4);
+    letter-spacing: 1px;
+}
+
+/* Category Grid Layout */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--spacing-lg);
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+/* Category Buttons (Main Cards) */
+.category-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-xl);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius-lg);
+    color: var(--text-primary);
+    backdrop-filter: blur(15px);
+    cursor: pointer;
+    position: relative;
+    transition: all 0.35s ease;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Inner Neon Light Effect */
+.category-button::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(0, 247, 255, 0.15), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.category-button:hover::after {
+    opacity: 1;
+}
+
+/* Hover Animation */
+.category-button:hover {
+    transform: translateY(-6px) scale(1.03);
+    border-color: #8b5cf6;
+    box-shadow: 0 0 25px rgba(139, 92, 246, 0.6), 0 0 35px rgba(0, 247, 255, 0.4);
+}
+
+/* Active Button */
+.category-button.active {
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #fff;
+    border-color: #ec4899;
+    box-shadow: 0 0 25px #ec4899, 0 0 40px rgba(236, 72, 153, 0.5);
+    transform: translateY(-3px);
+}
+
+/* Icon Styling */
+.category-icon {
+    font-size: var(--font-size-3xl);
+    color: #cbd5e1;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.category-button:hover .category-icon {
+    transform: scale(1.2) rotate(4deg);
+    color: #7dd3fc;
+}
+
+/* Label Text */
+.category-label {
+    font-family: 'Poppins', sans-serif;
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+    text-align: center;
+    color: #e2e8f0;
+    letter-spacing: 0.6px;
+    transition: color 0.3s ease;
+}
+
+.category-button:hover .category-label {
+    color: #a5f3fc;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-md);
+    }
+
+    .category-button {
+        padding: var(--spacing-md);
+    }
+
+    .category-icon {
+        font-size: var(--font-size-2xl);
+    }
+
+    .category-label {
+        font-size: var(--font-size-base);
+    }
+}
